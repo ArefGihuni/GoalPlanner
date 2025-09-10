@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Goals App (Offline)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: sans-serif; padding: 1rem; background: #f7f7f7; }
+    .item { border: 1px solid #ccc; padding: .5rem; margin: .5rem 0; background: #fff; }
+    .children { margin-left: 1rem; }
+    button { margin: 0 .25rem; }
+    input[type=text] { padding: .25rem; }
+  </style>
+</head>
+<body>
+  <h1>Goals App (Fully Offline)</h1>
+
+  <input id="rootInput" placeholder="New Goal">
+  <button onclick="addItem(null)">Add Goal</button>
+
+  <div id="items"></div>
+
+  <hr>
+  <button onclick="exportData()">📤 Export</button>
+  <input type="file" onchange="importData(this.files[0])">
+
+  <!-- Local libraries -->
+  <script src="dexie.min.js"></script>
+  <script src="jszip.min.js"></script>
+  <script src="FileSaver.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
